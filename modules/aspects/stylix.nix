@@ -32,6 +32,7 @@
 
     homeManager = { pkgs, lib, ... }: {
       imports = [ (inputs.stylix.homeModules.stylix) ];
+      stylix.targets.wayprompt.enable = false; # https://github.com/nix-community/stylix/issues/2556
       stylix = {
         enable = true;
         # base16Scheme = "${pkgs.base16-schemes}/share/themes/onedark.yaml";
