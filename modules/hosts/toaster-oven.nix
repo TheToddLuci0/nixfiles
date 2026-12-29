@@ -3,7 +3,7 @@
   den.aspects.toaster-oven = {
     includes = [
       den.batteries.hostname
-      den.aspects.gnome
+      # den.aspects.gnome
       den.aspects.dev
       den.aspects.dev.docker
       den.aspects.gaming
@@ -19,7 +19,7 @@
       ];
       nix.settings.experimental-features = [ "nix-command" "flakes" ];
       programs.nh.flake = "/home/notroot/git/nixfiles";
-      services.fprintd.enable = true;
+      # services.fprintd.enable = true;
       hardware.onlykey.enable = true;
       networking.wg-quick.interfaces.wg0 = {
         configFile = "/etc/nixos/files/wireguard/wg0.conf";
