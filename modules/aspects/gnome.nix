@@ -1,6 +1,5 @@
 {den, ...}: {
   den.aspects.gnome = {
-
     nixos = {pkgs, ...}: {
       # Disable the email client
       programs.geary.enable = false;
@@ -41,7 +40,7 @@
         # gnome-user-docs-47.2
         # gnome-user-share-47.2
         # gnome-weather-47.0
-	epiphany
+        epiphany
       ];
 
       # Disable unneeded services
@@ -66,17 +65,54 @@
       services.udev.packages = [pkgs.gnome-settings-daemon];
 
       # from autogen configuration.nix
-  
+
       # Enable the X11 windowing system
       services.xserver.enable = true;
-  
+
       # Enable the GNOME Desktop Environment.
       services.displayManager.gdm.enable = true;
       services.desktopManager.gnome.enable = true;
-  
-
-
     };
-    
+
+    homeManager = {
+      pkgs,
+      lib,
+      ...
+    }: {
+      home.packages = [
+        # Pinentry for gnome
+        pkgs.gcr_4
+        pkgs.gnomeExtensions.extension-list
+      ];
+      services.gpg-agent.pinentry.package = lib.mkDefault pkgs.pinentry-gnome3;
+      dconf = {
+        enable = true;
+        settings = {
+          "org/gnome/shell" = {
+            favorite-apps = [
+              "firefox.desktop"
+              "org.gnome.Nautilus.desktop"
+              "obsidian.desktop"
+            ];
+            # https://wiki.nixos.org/wiki/GNOME#Extensions
+            disable-user-extensions = false;
+            enabled-extensions = with pkgs.gnomeExtensions; [
+              appindicator.extensionUuid
+              extension-list.extensionUuid
+            ];
+          };
+          "org/gnome/desktop/interface" = {
+            clock-format = "12h";
+          };
+          "org/gtk/settings/file-chooser" = {
+            clock-format = "12h";
+          };
+          "org/gnome/desktop/wm/keybindings" = {
+            switch-windows = ["<Alt>Tab"];
+            switch-windows-backwards = ["<Shift><Alt>Tab"];
+          };
+        };
+      };
+    };
   };
 }
