@@ -1,19 +1,26 @@
-{ inputs, den, ... }: {
-
+{
+  inputs,
+  den,
+  ...
+}: {
   flake-file.inputs.noctalia = {
     url = "github:noctalia-dev/noctalia";
     inputs.nixpkgs.follows = "nixpkgs"; # this line is optional, prevents downloading two versions of nixpkgs but disables cache
   };
 
   den.aspects.niri = {
-
-    nixos = { pkgs, ... }: {
-      imports = [ (inputs.noctalia.nixosModules.default) ];
+    nixos = {pkgs, ...}: {
+      nix.settings = {
+        # This won't help much since we follow nixpkgs, but maybe it'll save a couple of seconds here and there
+        extra-substituters = ["https://noctalia.cachix.org"];
+        extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
+      };
+      imports = [(inputs.noctalia.nixosModules.default)];
       programs.niri.enable = true;
       systemd.user.services.niri.enableDefaultPath = false;
       security.polkit.enable = true;
       services.gnome.gnome-keyring.enable = true; # secret service
-      security.pam.services.swaylock = { };
+      security.pam.services.swaylock = {};
 
       # programs.waybar.enable = true; # top bar
       # environment.systemPackages = with pkgs; [
@@ -47,11 +54,14 @@
       };
     };
 
-    homeManager = {pkgs, ...}: {
+    homeManager = {pkgs, lib, ...}: {
       imports = [
         inputs.noctalia.homeModules.default
       ];
-    
+      wayland.windowManager.niri.enable = true;
+      xdg.configFile."niri/config.kdl".source = ../../assets/configs/niri.kdl;
+
+
       programs.fuzzel.enable = true;
       services.mako = {
         enable = true;
@@ -72,12 +82,13 @@
       programs.noctalia = {
         enable = true;
         systemd.enable = true;
+        # Because Stylix uses nix attrs, trying to use a file path or string breaks things.
+        # `importTOML` converts the file to an attrset we can merge. 
+        settings = lib.importTOML ../../assets/configs/noctalia.toml;
       };
       home.packages = [
         pkgs.xwayland-satellite # xwayland support
       ];
     };
-
   };
-
 }
