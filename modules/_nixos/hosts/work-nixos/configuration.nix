@@ -199,9 +199,10 @@
   programs.openvpn3 = {
     enable = true;
     # This should set it to nothing. Without this explicit cast, the vpn won't work
-    netcfg.settings = {
-      log_level = 4;
-    };
+    # netcfg.settings = {
+    #   log_level = 4;
+    # };
+    log-service.settings.journald = true;
   };
 
   networking.networkmanager.plugins = with pkgs; [networkmanager-openvpn];
