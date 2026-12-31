@@ -9,7 +9,6 @@
       den.aspects.nvf
       den.aspects.dev
       den.aspects.nix-locate
-      den.aspects.niri
       den.aspects.proton
     ];
 
@@ -101,6 +100,10 @@
         _1password-gui.enable = true;
         _1password-gui.polkitPolicyOwners = ["notroot"];
       };
+    };
+
+    provides.toaster-oven = {
+      includes = [den.aspects.niri];
     };
 
     provides.coffee-machine = {
