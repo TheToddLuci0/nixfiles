@@ -19,10 +19,6 @@
     }: {
       home.uid = lib.mkDefault 1000;
       home.packages = with pkgs; [
-        # TODO: Split out gnome things
-        # Pinentry for gnome
-        # gcr_4
-        # gnomeExtensions.extension-list
         signal-desktop
         ripgrep
         uv
@@ -50,37 +46,7 @@
       };
       programs.gpg.enable = true;
       services.gpg-agent.enable = true;
-      # TODO: Split out gnome things
-      # services.gpg-agent.pinentry.package = pkgs.pinentry-gnome3;
 
-      dconf = {
-        enable = true;
-        settings = {
-          "org/gnome/shell" = {
-            favorite-apps = [
-              "firefox.desktop"
-              "org.gnome.Nautilus.desktop"
-              "obsidian.desktop"
-            ];
-            # https://wiki.nixos.org/wiki/GNOME#Extensions
-            disable-user-extensions = false;
-            enabled-extensions = with pkgs.gnomeExtensions; [
-              appindicator.extensionUuid
-              extension-list.extensionUuid
-            ];
-          };
-          "org/gnome/desktop/interface" = {
-            clock-format = "12h";
-          };
-          "org/gtk/settings/file-chooser" = {
-            clock-format = "12h";
-          };
-          "org/gnome/desktop/wm/keybindings" = {
-            switch-windows = ["<Alt>Tab"];
-            switch-windows-backwards = ["<Shift><Alt>Tab"];
-          };
-        };
-      };
       programs.eza = {
         enable = true;
         git = true;
@@ -107,6 +73,7 @@
     };
 
     provides.coffee-machine = {
+      includes = [den.aspects.gnome];
       homeManager = {pkgs, ...}: {
         imports = [../_homeManager/coffee-machine_notroot/home.nix];
         home.packages = [
@@ -116,11 +83,13 @@
       };
     };
     provides.work-nixos = {
+      includes = [den.aspects.gnome];
       homeManager = {pkgs, ...}: {
         imports = [../_homeManager/work_notroot/home.nix];
       };
     };
     provides.spaghetti-llc = {
+      includes = [den.aspects.gnome];
       homeManager = {pkgs, ...}: {
         imports = [../_homeManager/spaghetti-llc_notroot/home.nix];
       };
