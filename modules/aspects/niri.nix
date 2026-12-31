@@ -61,6 +61,34 @@
       wayland.windowManager.niri.enable = true;
       xdg.configFile."niri/config.kdl".source = ../../assets/configs/niri.kdl;
 
+      # Electron (there fore Signal) doesn't handle "atypical" window managers well.
+      # Rather than checking if libsecret is available, it has a switch to check the WM name
+      # and load based on that. This creates a desktop entry that tells it to use libsecret.
+      xdg.desktopEntries = {
+        signal = {
+          name = "signal";
+          genericName = "Signal";
+          exec = "${lib.getExe pkgs.signal-desktop} --password-store=gnome-libsecret %U";
+          type = "Application";
+          terminal = false;
+          icon = "signal-desktop";
+          comment = "Private messaging from your desktop";
+          mimeType = [
+            "x-scheme-handler/sgnl"
+            "x-scheme-handler/signalcaptcha"
+          ];
+          categories = [
+            "Network"
+            "InstantMessaging"
+            "Chat"
+          ];
+          # The default desktop item from pkgs sets this, but HM doesn't support in attrs,
+          # and it breaks if put here. It doesn't seem to be necessary?
+          # settings = 
+          #   startupWMClass = "signal";
+          # };
+        };
+      };
 
       programs.fuzzel.enable = true;
       services.mako = {

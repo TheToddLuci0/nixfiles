@@ -1,10 +1,9 @@
-{ den, ... }:
-{
+{den, ...}: {
   den.aspects.notroot = {
     includes = [
       den.batteries.define-user
       den.batteries.primary-user
-      (den.batteries.unfree [ "obsidian" ])
+      (den.batteries.unfree ["obsidian"])
       den.aspects.kitty
       den.aspects.fish
       den.aspects.nvf
@@ -14,7 +13,11 @@
       den.aspects.proton
     ];
 
-    homeManager = { pkgs, lib, ... }: {
+    homeManager = {
+      pkgs,
+      lib,
+      ...
+    }: {
       home.uid = lib.mkDefault 1000;
       home.packages = with pkgs; [
         # TODO: Split out gnome things
@@ -74,8 +77,8 @@
             clock-format = "12h";
           };
           "org/gnome/desktop/wm/keybindings" = {
-            switch-windows = [ "<Alt>Tab" ];
-            switch-windows-backwards = [ "<Shift><Alt>Tab" ];
+            switch-windows = ["<Alt>Tab"];
+            switch-windows-backwards = ["<Shift><Alt>Tab"];
           };
         };
       };
@@ -96,13 +99,13 @@
       nixos.programs = {
         _1password.enable = true;
         _1password-gui.enable = true;
-        _1password-gui.polkitPolicyOwners = [ "notroot" ];
+        _1password-gui.polkitPolicyOwners = ["notroot"];
       };
     };
 
     provides.coffee-machine = {
-      homeManager = { pkgs, ... }: {
-        imports = [ ../_homeManager/coffee-machine_notroot/home.nix ];
+      homeManager = {pkgs, ...}: {
+        imports = [../_homeManager/coffee-machine_notroot/home.nix];
         home.packages = [
           pkgs.deezer-desktop
           pkgs.vlc
@@ -110,15 +113,14 @@
       };
     };
     provides.work-nixos = {
-      homeManager = { pkgs, ... }: {
-        imports = [ ../_homeManager/work_notroot/home.nix ];
+      homeManager = {pkgs, ...}: {
+        imports = [../_homeManager/work_notroot/home.nix];
       };
     };
     provides.spaghetti-llc = {
-      homeManager = { pkgs, ... }: {
-        imports = [ ../_homeManager/spaghetti-llc_notroot/home.nix ];
+      homeManager = {pkgs, ...}: {
+        imports = [../_homeManager/spaghetti-llc_notroot/home.nix];
       };
     };
-
   };
 }
