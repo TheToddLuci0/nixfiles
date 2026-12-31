@@ -85,6 +85,34 @@
         pkgs.gnomeExtensions.extension-list
       ];
       services.gpg-agent.pinentry.package = lib.mkDefault pkgs.pinentry-gnome3;
+      dconf = {
+        enable = true;
+        settings = {
+          "org/gnome/shell" = {
+            favorite-apps = [
+              "firefox.desktop"
+              "org.gnome.Nautilus.desktop"
+              "obsidian.desktop"
+            ];
+            # https://wiki.nixos.org/wiki/GNOME#Extensions
+            disable-user-extensions = false;
+            enabled-extensions = with pkgs.gnomeExtensions; [
+              appindicator.extensionUuid
+              extension-list.extensionUuid
+            ];
+          };
+          "org/gnome/desktop/interface" = {
+            clock-format = "12h";
+          };
+          "org/gtk/settings/file-chooser" = {
+            clock-format = "12h";
+          };
+          "org/gnome/desktop/wm/keybindings" = {
+            switch-windows = ["<Alt>Tab"];
+            switch-windows-backwards = ["<Shift><Alt>Tab"];
+          };
+        };
+      };
     };
   };
 }
