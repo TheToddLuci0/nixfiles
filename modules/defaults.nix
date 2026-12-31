@@ -6,7 +6,6 @@
     # a new system or recover one that gets particularly messed up.
     includes = [ 
       den.aspects.stylix den.aspects.attic.client
-      (den.batteries.insecure ["nwjs-0.102.1"])
     ];
     
     nixos = { pkgs, lib, ... }: {
@@ -18,6 +17,12 @@
       environment.systemPackages = with pkgs; [
         git
         ripgrep
+        kitty.terminfo
+        file
+        btop
+        dig
+        dust
+        openssl
       ];
       programs.bat = {
         enable = true;
